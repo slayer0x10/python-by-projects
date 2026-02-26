@@ -12,7 +12,7 @@ def convert_seconds(sec):
     return f"{hours} Hours {minutes} Minutes {seconds} Seconds"
 
 
-def get_playlist_info(yt_link: str, multiplier: float = 1.0):
+def get_playlist_info(yt_link: str):
     ydl_opts = {
         "extract_flat": "in_playlist",
         "quiet": True,
@@ -28,9 +28,6 @@ def get_playlist_info(yt_link: str, multiplier: float = 1.0):
         for i in range(0, len(result["entries"])):  # type: ignore
             total_length += result["entries"][i]["duration"]  # type: ignore
 
-        print(convert_seconds(total_length))
-        print(result.keys())
-
     return {
         "id": result["id"],
         "title": result["title"],  # type: ignore
@@ -41,4 +38,9 @@ def get_playlist_info(yt_link: str, multiplier: float = 1.0):
     }
 
 
-print(get_playlist_info(PLAYLIST_LINK))
+def sanitize_and_get_info(input_str: str):
+    # Preprocessing checks for valid URL
+
+    santized_url = input_str
+    info = get_playlist_info(santized_url)
+    return info

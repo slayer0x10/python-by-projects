@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.gif') }}">
     <title>Youtube Playlist Length</title>
 </head>
 <body>
@@ -11,13 +12,18 @@
 
     <div>
         <h5>Find the length of any YouTube playlist:</h5>
-        <form action="" method="post">
-            <textarea id="w3review" name="w3review" rows="4" cols="50">
-
-</textarea>
+        <form action="/" method="POST">
+            <textarea name="playlist_link" rows="4" cols="100" placeholder="youtube.com/playlist?list=ID1 \n youtube.com/playlist?list=ID2" ></textarea>
             <input type="submit" value="Analyze">
         </form>
     </div>
+
+    {% if output %}
+    <div>
+        <p>Output: {{output}}</p>
+    </div>
+
+    {% endif %}
     
 </body>
 </html>
